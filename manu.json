@@ -1,0 +1,7 @@
+[
+    { "name": "The Original Mocha", "price": 1250, "description": "Signature mocha with rich chocolate & espresso" },
+    { "name": "Vanilla Latte", "price": 1150, "description": "Smooth espresso blended with creamy vanilla" },
+    { "name": "Caramel Ice Blended", "price": 1200, "description": "CBTL iconic iced treat with caramel flavor" },
+    { "name": "Hazelnut Latte", "price": 1050, "description": "Perfect balance of espresso with nutty sweetness" },
+    { "name": "Americano", "price": 1100, "description": "Strong & bold handcrafted espresso with water" }
+]
