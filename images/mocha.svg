@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="The Original Mocha">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a170e"/>
+      <stop offset="1" stop-color="#6b3a1c"/>
+    </linearGradient>
+    <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4753f"/>
+      <stop offset=".45" stop-color="#7a4520"/>
+      <stop offset="1" stop-color="#4c2911"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".30"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".20"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e8a24a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e8a24a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cream" cx=".4" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#edd9b8"/>
+    </radialGradient>
+    <g id="bean">
+      <ellipse cx="0" cy="0" rx="15" ry="10"/>
+      <path d="M-11 0 C -5 -6, 5 6, 11 0" fill="none" stroke="#e9c48c" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="155" r="128" fill="url(#glow)"/>
+  <ellipse cx="200" cy="256" rx="108" ry="15" fill="#140904" opacity=".6"/>
+
+  <!-- glass -->
+  <path d="M148 100 H252 L238 240 Q237 250 226 250 H174 Q163 250 162 240 Z" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".4" stroke-width="2"/>
+  <!-- drink -->
+  <path d="M157 122 H243 L233 236 Q232 243 225 243 H175 Q168 243 167 236 Z" fill="url(#drink)"/>
+  <path d="M167 150 C 180 160, 195 148, 208 158 C 218 165, 228 158, 236 152" fill="none" stroke="#c98a4c" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  <!-- foam -->
+  <ellipse cx="200" cy="122" rx="43" ry="9" fill="#f3dfc0"/>
+  <!-- whipped cream -->
+  <path d="M166 124 C 156 110, 168 96, 181 100 C 176 82, 197 72, 205 86 C 211 70, 231 76, 228 94 C 244 94, 246 112, 234 124 Z" fill="url(#cream)"/>
+  <path d="M170 114 C 168 106, 173 100, 180 100" fill="none" stroke="#dcc09a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M206 88 C 213 84, 222 88, 224 96" fill="none" stroke="#dcc09a" stroke-width="3" stroke-linecap="round"/>
+  <!-- chocolate drizzle -->
+  <path d="M174 108 C 182 118, 190 98, 200 110 C 208 120, 216 100, 228 110" fill="none" stroke="#4a220c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M186 86 C 192 94, 200 82, 210 90" fill="none" stroke="#4a220c" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- glass highlight -->
+  <path d="M162 114 L172 228" stroke="#ffffff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M240 134 L234 206" stroke="#ffffff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+  <!-- steam -->
+  <path d="M194 68 C 186 56, 204 48, 196 34" fill="none" stroke="#f7e7cc" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M216 70 C 224 58, 208 50, 218 38" fill="none" stroke="#f7e7cc" stroke-opacity=".3" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- beans -->
+  <use href="#bean" transform="translate(102 244) rotate(-18)" fill="#3a1d0d"/>
+  <use href="#bean" transform="translate(300 240) rotate(22)" fill="#3a1d0d"/>
+  <use href="#bean" transform="translate(326 254) rotate(-10) scale(.8)" fill="#4a2612"/>
+</svg>

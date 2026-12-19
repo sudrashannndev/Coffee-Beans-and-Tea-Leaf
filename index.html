@@ -4,55 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#7b3f00">
-    <meta name="description" content="Coffee Beans and Tea Leaf — browse the menu and add new drinks.">
+    <meta name="description" content="Coffee Beans and Tea Leaf — browse the menu, save favorites and manage drinks.">
     <title>Coffee Beans and Tea Leaf — Menu</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#menu">Skip to menu</a>
 
-    <header class="menu-header text-center text-white">
-        <h1>Coffee Beans and Tea Leaf</h1>
+    <header class="menu-header">
+        <nav class="account-bar" aria-label="Account">
+            <span class="brand-mark">
+                <svg class="brand-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Z"/>
+                    <path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/>
+                    <path d="M8 3c0 1.2.8 1.6.8 2.5M12 2.5c0 1.4.9 1.8.9 3"/>
+                </svg>
+                <span class="brand-text">Coffee Beans &amp; Tea Leaf</span>
+            </span>
+            <div id="accountArea" class="account-area"></div>
+        </nav>
+
+        <div class="header-title">
+            <h1>Coffee Beans and Tea Leaf</h1>
+            <p class="tagline">Handcrafted coffee &amp; tea — brewed fresh every day</p>
+        </div>
     </header>
 
-    <main class="container mt-4">
-
-        <section aria-label="Menu">
-            <div class="search-wrap">
-                <input type="search" id="searchBox" class="form-control" placeholder="Search the menu…"
-                       autocomplete="off" aria-label="Search the menu">
+    <main class="container mt-4" id="main">
+        <section aria-label="Menu" id="menu">
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                    </span>
+                    <input type="search" id="searchBox" class="form-control search-input"
+                           placeholder="Search drinks, flavours…" autocomplete="off" aria-label="Search the menu">
+                </div>
+                <div class="filter-chips" role="group" aria-label="Filter menu">
+                    <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="chip" data-filter="favorites" id="favoritesChip" aria-pressed="false" hidden>
+                        <span class="chip-heart" aria-hidden="true">♥</span>
+                        Favorites <span class="chip-count" id="favCount">0</span>
+                    </button>
+                </div>
             </div>
+
+            <p class="results-line" id="resultsInfo" role="status" aria-live="polite"></p>
 
             <div id="menuContainer" class="row g-3 g-md-4"></div>
 
-            <p id="emptyState" class="empty-state text-center text-muted py-4 d-none" role="status"></p>
+            <div id="emptyState" class="empty-state d-none">
+                <span class="empty-art" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 24h30v12a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12V24Z"/>
+                        <path d="M44 27h4a6 6 0 0 1 0 12h-4"/>
+                        <path d="M23 14c0 2 1.5 2.5 1.5 4M31 11c0 2.4 1.6 2.8 1.6 5"/>
+                    </svg>
+                </span>
+                <p class="empty-title" id="emptyTitle"></p>
+                <p class="empty-text" id="emptyText"></p>
+                <button type="button" class="btn btn-brand d-none" id="emptyAction"></button>
+            </div>
         </section>
 
-        <hr class="my-5">
-
-        <section class="add-section" aria-labelledby="addHeading">
-            <h3 id="addHeading">Add New Coffee</h3>
-
-            <form id="addForm" class="row g-3">
-                <div class="col-12 col-md-4">
-                    <input type="text" id="name" class="form-control" placeholder="Coffee Name"
-                           aria-label="Coffee name" required>
+        <section class="manage-section d-none" id="adminSection" aria-labelledby="addHeading">
+            <div class="section-head">
+                <div>
+                    <h3 id="addHeading">Manage Menu</h3>
+                    <p class="section-sub">Add a new drink — it appears on the menu right away and is saved in this browser.</p>
                 </div>
+                <span class="role-badge role-badge--admin role-badge--solid">Admin</span>
+            </div>
+
+            <form id="addForm" class="row g-3" novalidate>
                 <div class="col-12 col-md-4">
-                    <input type="number" id="price" class="form-control" placeholder="Price (PKR)"
-                           aria-label="Price in PKR" inputmode="numeric" min="0" step="1" required>
+                    <label class="form-label" for="name">Coffee name</label>
+                    <input type="text" id="name" class="form-control" placeholder="e.g. Flat White" maxlength="60" required>
                 </div>
-                <div class="col-12 col-md-4">
-                    <input type="text" id="description" class="form-control" placeholder="Description"
-                           aria-label="Description" required>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label class="form-label" for="price">Price (PKR)</label>
+                    <input type="number" id="price" class="form-control" placeholder="1350" inputmode="numeric" min="0" step="1" required>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <label class="form-label" for="description">Description</label>
+                    <input type="text" id="description" class="form-control" placeholder="Short, tasty description" maxlength="120" required>
                 </div>
                 <div class="col-12">
-                    <button type="submit" class="btn btn-success w-100">Add Coffee</button>
+                    <button type="submit" class="btn btn-brand w-100">Add Coffee</button>
                 </div>
             </form>
         </section>
-
     </main>
+
+    <footer class="site-footer">
+        <p>Coffee Beans and Tea Leaf · demo menu · your data stays in this browser</p>
+    </footer>
+
+    <!-- Sign in / create account -->
+    <dialog id="authDialog" class="app-dialog" aria-labelledby="authTitle">
+        <div class="dialog-card">
+            <button type="button" class="dialog-close" data-close-dialog aria-label="Close sign in dialog">×</button>
+            <div class="auth-tabs" role="tablist" aria-label="Account">
+                <button type="button" class="auth-tab is-active" data-auth-tab="signin" role="tab" aria-selected="true">Sign in</button>
+                <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Create account</button>
+            </div>
+            <h2 id="authTitle" class="dialog-title">Welcome back</h2>
+            <p class="dialog-sub" id="authSub">Sign in to save favorites. Admins can manage the menu.</p>
+
+            <form id="authForm" class="dialog-form" novalidate>
+                <div class="field d-none" id="authNameField">
+                    <label class="form-label" for="authName">Display name</label>
+                    <input id="authName" type="text" class="form-control" autocomplete="name" maxlength="40" placeholder="e.g. Sara">
+                </div>
+                <div class="field">
+                    <label class="form-label" for="authUsername">Username</label>
+                    <input id="authUsername" type="text" class="form-control" autocomplete="username" maxlength="24" placeholder="your username" required>
+                </div>
+                <div class="field">
+                    <label class="form-label" for="authPassword">Password</label>
+                    <input id="authPassword" type="password" class="form-control" autocomplete="current-password" maxlength="72" placeholder="At least 6 characters" required>
+                </div>
+                <p class="form-error" id="authError" role="alert" hidden></p>
+                <button class="btn btn-brand w-100" id="authSubmit" type="submit">Sign in</button>
+            </form>
+            <p class="demo-hint">Demo admin: <code>admin</code> / <code>admin123</code></p>
+        </div>
+    </dialog>
+
+    <!-- Edit drink (admin) -->
+    <dialog id="editDialog" class="app-dialog" aria-labelledby="editTitle">
+        <div class="dialog-card">
+            <button type="button" class="dialog-close" data-close-dialog aria-label="Close edit dialog">×</button>
+            <h2 id="editTitle" class="dialog-title">Edit drink</h2>
+            <p class="dialog-sub">Update the name, price or description. Changes show up for everyone using this browser.</p>
+            <form id="editForm" class="dialog-form" novalidate>
+                <input type="hidden" id="editId">
+                <div class="field">
+                    <label class="form-label" for="editName">Coffee name</label>
+                    <input id="editName" type="text" class="form-control" maxlength="60" required>
+                </div>
+                <div class="field">
+                    <label class="form-label" for="editPrice">Price (PKR)</label>
+                    <input id="editPrice" type="number" class="form-control" inputmode="numeric" min="0" step="1" required>
+                </div>
+                <div class="field">
+                    <label class="form-label" for="editDescription">Description</label>
+                    <input id="editDescription" type="text" class="form-control" maxlength="120" required>
+                </div>
+                <div class="dialog-actions">
+                    <button type="button" class="btn btn-soft" data-close-dialog>Cancel</button>
+                    <button type="submit" class="btn btn-brand">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Confirm delete (admin) -->
+    <dialog id="confirmDialog" class="app-dialog app-dialog--sm" aria-labelledby="confirmTitle">
+        <div class="dialog-card">
+            <h2 id="confirmTitle" class="dialog-title">Remove drink?</h2>
+            <p class="dialog-sub" id="confirmText"></p>
+            <div class="dialog-actions">
+                <button type="button" class="btn btn-soft" data-close-dialog>Cancel</button>
+                <button type="button" class="btn btn-danger-soft" id="confirmOk">Delete</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>

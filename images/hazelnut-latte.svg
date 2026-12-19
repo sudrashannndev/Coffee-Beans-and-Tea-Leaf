@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Hazelnut Latte">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35231a"/>
+      <stop offset="1" stop-color="#6b4527"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c68a52"/>
+      <stop offset="1" stop-color="#8a5328"/>
+    </linearGradient>
+    <radialGradient id="coffee" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#d59a5a"/>
+      <stop offset=".7" stop-color="#b3743a"/>
+      <stop offset="1" stop-color="#8a5426"/>
+    </radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e8a24a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e8a24a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="hazelnut">
+      <circle cx="0" cy="0" r="14"/>
+      <path d="M-14 -2 C -6 -16, 8 -16, 14 -3 C 6 -8, -6 -8, -14 -2 Z" fill="#e2b277" opacity=".55"/>
+      <ellipse cx="-4" cy="-4" rx="4.5" ry="3" fill="#fff3dc" opacity=".5"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="152" r="130" fill="url(#glow)"/>
+  <circle cx="200" cy="152" r="108" fill="none" stroke="#f0d3a3" stroke-opacity=".16" stroke-width="2"/>
+
+  <!-- saucer -->
+  <ellipse cx="198" cy="242" rx="124" ry="22" fill="#2c1a10"/>
+  <ellipse cx="198" cy="237" rx="116" ry="18" fill="#f1e1c9"/>
+  <ellipse cx="198" cy="236" rx="78" ry="11" fill="#e0caa8"/>
+
+  <!-- handle -->
+  <path d="M266 152 C 306 146, 310 198, 260 198" fill="none" stroke="#a86b39" stroke-width="17" stroke-linecap="round"/>
+  <path d="M266 150 C 302 146, 306 194, 262 196" fill="none" stroke="#d39a62" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+
+  <!-- cup -->
+  <path d="M112 130 C 112 198, 144 234, 198 234 C 252 234, 284 198, 284 130 Z" fill="url(#cup)"/>
+  <path d="M120 168 C 140 178, 160 180, 180 178" fill="none" stroke="#e2b07a" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+
+  <!-- rim + coffee -->
+  <ellipse cx="198" cy="130" rx="86" ry="27" fill="#d9a26b"/>
+  <ellipse cx="198" cy="130" rx="86" ry="27" fill="none" stroke="#7c4a22" stroke-width="2" opacity=".7"/>
+  <ellipse cx="198" cy="132" rx="75" ry="21" fill="url(#coffee)"/>
+
+  <!-- rosetta latte art -->
+  <g fill="#fdf5e6">
+    <path d="M198 116 C 194 122, 194 128, 198 136 C 202 128, 202 122, 198 116 Z"/>
+    <path d="M198 130 C 188 126, 178 130, 172 136 C 181 140, 192 138, 198 134 Z"/>
+    <path d="M198 130 C 208 126, 218 130, 224 136 C 215 140, 204 138, 198 134 Z"/>
+    <path d="M198 138 C 190 136, 183 139, 179 144 C 186 147, 193 145, 198 142 Z"/>
+    <path d="M198 138 C 206 136, 213 139, 217 144 C 210 147, 203 145, 198 142 Z"/>
+    <path d="M198 145 C 194 147, 192 150, 198 153 C 204 150, 202 147, 198 145 Z"/>
+  </g>
+  <path d="M198 118 V 151" fill="none" stroke="#e2c79f" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+
+  <!-- steam -->
+  <path d="M178 98 C 170 86, 186 76, 178 60" fill="none" stroke="#f7e7cc" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+  <path d="M202 94 C 194 82, 210 72, 202 56" fill="none" stroke="#f7e7cc" stroke-opacity=".32" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M224 100 C 232 88, 216 78, 224 64" fill="none" stroke="#f7e7cc" stroke-opacity=".32" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- hazelnuts -->
+  <use href="#hazelnut" transform="translate(98 246) rotate(-14)" fill="#9a6634"/>
+  <use href="#hazelnut" transform="translate(126 254) rotate(20) scale(.85)" fill="#84552a"/>
+  <use href="#hazelnut" transform="translate(302 244) rotate(16)" fill="#9a6634"/>
+  <use href="#hazelnut" transform="translate(326 254) rotate(-22) scale(.8)" fill="#84552a"/>
+</svg>

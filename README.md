@@ -1,74 +1,100 @@
 # Coffee Beans and Tea Leaf — Menu
 
-A small, fully responsive menu page built with plain HTML, CSS, JavaScript and Bootstrap 5.
-Browse drinks, search by name or description, and add new drinks — your additions are saved
-in the browser via `localStorage`.
+A responsive menu page built with plain HTML, CSS, JavaScript and Bootstrap 5.
+Browse illustrated drinks, search and filter, save favorites with a **user account**, or sign in
+as an **admin** to add, edit and delete drinks. Everything runs in the browser — no server needed.
 
 ## Features
 
 - Responsive card grid: 1 column on phones, 2 on small tablets, 3 on laptops/desktops
-- Fluid header that scales with the screen (`clamp()`), with a gradient fallback and optional photo
-- Search by name or description (debounced, with a "no results" message)
-- Add new drinks; inputs are trimmed, prices formatted (`PKR 1,250`) and values safely escaped
-- Toast-style empty states, sticky search bar on mobile, reduced-motion support
-- Survives missing `menu.json` (built-in defaults) and a corrupt `localStorage` entry
+- Custom illustrated artwork for every drink plus a decorative header banner (all local SVG, works offline)
+- Accounts with two roles:
+  - **Guest** — browse, search
+  - **User (Member)** — browse, search, favorite drinks, filter by favorites
+  - **Admin** — everything a user can do, plus add / edit / delete menu items
+- Sticky search bar on mobile, number-keyboard-friendly price input, accessible dialogs
+- Smooth animations: staggered card reveals, hover lift + image zoom, heart pop, dialog and toast transitions
+- Respects `prefers-reduced-motion`
+- Resilient: works when opened straight from disk (`file://`), survives missing `menu.json` and corrupt storage
 
-## Project structure
+## Demo accounts
 
-```
-index.html   markup
-style.css    responsive styles
-script.js    menu loading, search, add form, persistence
-menu.json    default menu data
-images/      optional header photo (picture.jpg)
-```
+| Role | Username | Password | How to get it |
+|---|---|---|---|
+| Admin | `admin` | `admin123` | Seeded automatically on first load |
+| User | — | — | Click **Sign in → Create account** (pick any username + password) |
+
+> **Note:** this is a front-end demo. Accounts live in this browser's `localStorage` and passwords are
+> hashed with SHA-256 + a random salt, but there is no server — anyone with access to the browser
+> profile can inspect or edit the stored data. Don't use real passwords.
+
+### What admins can do
+
+Sign in as `admin` to see **Edit / Delete** buttons on every drink card and the **Manage Menu** form.
+New drinks you add are saved to `localStorage` and shown with the default cup illustration.
 
 ## Run locally
 
 **Option 1 — just open it**
 
-Double-click `index.html`. It works straight from disk because `script.js` falls back to a
-built-in menu if `menu.json` can't be fetched over `file://`.
+Double-click `index.html`. Works straight from disk because `script.js` falls back to a built-in
+menu when `menu.json` can't be fetched over `file://`.
 
 **Option 2 — tiny local server (recommended)**
 
 ```powershell
-# from the project folder
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000> in your browser.
-
-Any static server works (`npx serve .`, VS Code Live Server, etc.).
-
-### Reset your local menu
-
-Added drinks are stored in your browser. To go back to `menu.json`:
-DevTools → Application → Local Storage → delete the `menuItems` entry → reload.
+Then open <http://localhost:8000>. Any static server works (`npx serve .`, VS Code Live Server, …).
 
 ## Publish with GitHub Pages
 
-1. Push the code to GitHub (see below).
-2. On the repo page: **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Branch: `main`, folder: `/ (root)` → **Save**.
-5. Wait a minute; the site appears at `https://<your-username>.github.io/<repo-name>/`.
+1. Push the code to GitHub.
+2. Repo page → **Settings → Pages**.
+3. **Source:** Deploy from a branch → branch `main`, folder `/ (root)` → **Save**.
+4. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
 
-### Push from this machine
+Push from this machine:
 
 ```powershell
 git push -u origin main
 ```
 
-If asked to sign in, use a GitHub Personal Access Token as the password (or sign in through
-Git Credential Manager / GitHub Desktop).
+## Project structure
 
-## Adding a header photo
+```
+index.html   markup (header, toolbar, menu grid, manage form, dialogs, toasts)
+style.css    responsive layout, animations, themes
+script.js    accounts, roles, favorites, admin CRUD, search, storage
+menu.json    default menu data (ids, names, prices, descriptions, images)
+images/      header.svg + one illustration per drink + default.svg fallback
+```
 
-Save a wide photo as `images/picture.jpg`. It is used as the header background automatically;
-if it is missing, the gradient fallback is shown.
+## Customizing
+
+- **Drinks:** edit `menu.json` (or use the admin UI once signed in as `admin`).
+- **Photos:** replace any file in `images/` with your own (keep the same filename), or point the
+  `image` field in `menu.json` at a new file inside `images/`. Large photos work fine — cards crop
+  them to a 4:3 frame. To change the header image, replace `images/header.svg` or edit the
+  `background-image` in `.menu-header` in `style.css`.
+- **First admin password:** change `ADMIN_PASSWORD` at the top of `script.js`, then clear the
+  saved accounts (see below) so the admin is re-seeded.
+
+## Reset saved data
+
+Everything is stored per browser in `localStorage`:
+
+| Key | Contents |
+|---|---|
+| `menuItems` | menu shown on the page |
+| `cbtl_users_v1` | accounts (hashed passwords, roles, favorites) |
+| `cbtl_session_v1` | current signed-in user |
+
+To reset: DevTools → Application → Local Storage → delete the keys above → reload.
+Old menu data from earlier versions is upgraded automatically (ids and artwork are filled in).
 
 ## Notes
 
-- `menu.json` is only read when the browser has no saved menu yet.
-- Requires internet access for the Bootstrap CSS CDN.
+- Bootstrap CSS is loaded from a CDN, so styling needs internet access on first load.
+- The app is entirely client-side; there is no real authentication or shared backend.

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Caramel Ice Blended">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6ebdc"/>
+      <stop offset="1" stop-color="#d9bf9b"/>
+    </linearGradient>
+    <linearGradient id="blend" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c08a"/>
+      <stop offset=".5" stop-color="#c98643"/>
+      <stop offset="1" stop-color="#8e4d1f"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".4"/>
+    </linearGradient>
+    <radialGradient id="cream" cx=".4" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fffaf2"/>
+      <stop offset="1" stop-color="#f0dcc0"/>
+    </radialGradient>
+    <pattern id="stripe" width="13" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <rect width="13" height="20" fill="#e0683c"/>
+      <rect width="13" height="8" fill="#fff3e4"/>
+    </pattern>
+    <clipPath id="glassClip">
+      <path d="M150 92 H250 L232 246 Q231 256 220 256 H180 Q169 256 168 246 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="152" r="122" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="200" cy="262" rx="100" ry="14" fill="#7a5632" opacity=".28"/>
+
+  <!-- straw (behind the rim, leaning right) -->
+  <g transform="rotate(15 232 120)">
+    <rect x="226" y="20" width="14" height="150" rx="7" fill="url(#stripe)"/>
+  </g>
+
+  <!-- glass -->
+  <path d="M150 92 H250 L232 246 Q231 256 220 256 H180 Q169 256 168 246 Z" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.5"/>
+
+  <!-- blended drink -->
+  <g clip-path="url(#glassClip)">
+    <rect x="140" y="114" width="120" height="150" fill="url(#blend)"/>
+    <!-- ice crystals -->
+    <g fill="#fbe7c6" opacity=".35">
+      <circle cx="176" cy="140" r="3"/><circle cx="214" cy="132" r="2.4"/><circle cx="230" cy="160" r="3.2"/>
+      <circle cx="184" cy="176" r="2.2"/><circle cx="206" cy="196" r="2.6"/><circle cx="222" cy="212" r="2.2"/>
+      <circle cx="180" cy="222" r="2.4"/><circle cx="200" cy="236" r="2"/>
+    </g>
+    <!-- caramel ribbons -->
+    <path d="M160 128 C 182 142, 204 122, 228 138" fill="none" stroke="#f6d6a4" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+    <path d="M162 168 C 186 184, 208 160, 232 180" fill="none" stroke="#6f3812" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+    <path d="M168 206 C 188 220, 210 202, 228 218" fill="none" stroke="#f6d6a4" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    <!-- caramel at the bottom -->
+    <path d="M166 234 C 184 246, 216 246, 234 234 V 256 H 166 Z" fill="#5f2f0f" opacity=".55"/>
+  </g>
+
+  <!-- rim highlight -->
+  <ellipse cx="200" cy="92" rx="50" ry="10" fill="#ffffff" fill-opacity=".35" stroke="#ffffff" stroke-opacity=".9" stroke-width="2.5"/>
+
+  <!-- whipped cream -->
+  <path d="M160 96 C 148 82, 162 68, 176 74 C 172 54, 194 44, 204 60 C 212 42, 234 50, 230 70 C 248 68, 250 90, 238 98 Z" fill="url(#cream)"/>
+  <path d="M164 88 C 163 80, 168 74, 175 74" fill="none" stroke="#dcc09a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M204 62 C 212 58, 222 62, 225 70" fill="none" stroke="#dcc09a" stroke-width="3" stroke-linecap="round"/>
+  <!-- caramel drizzle over the cream -->
+  <path d="M168 82 C 176 94, 186 70, 196 84 C 204 96, 214 72, 226 86 C 230 90, 234 84, 236 80" fill="none" stroke="#a8551a" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M186 60 C 192 68, 200 56, 210 64" fill="none" stroke="#a8551a" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- glass highlights -->
+  <path d="M160 106 L174 236" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+  <path d="M240 120 L232 206" stroke="#ffffff" stroke-opacity=".3" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- condensation -->
+  <g fill="#ffffff" opacity=".55">
+    <circle cx="166" cy="188" r="2.2"/><circle cx="171" cy="212" r="1.6"/><circle cx="235" cy="166" r="2"/><circle cx="237" cy="196" r="1.6"/>
+  </g>
+</svg>

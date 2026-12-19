@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Americano">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7ecdb"/>
+      <stop offset="1" stop-color="#ddc19c"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#47372f"/>
+      <stop offset="1" stop-color="#1d1410"/>
+    </linearGradient>
+    <radialGradient id="coffee" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#3b2112"/>
+      <stop offset=".65" stop-color="#24130a"/>
+      <stop offset="1" stop-color="#120804"/>
+    </radialGradient>
+    <g id="bean">
+      <ellipse cx="0" cy="0" rx="15" ry="10"/>
+      <path d="M-11 0 C -5 -6, 5 6, 11 0" fill="none" stroke="#5a3418" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="156" r="118" fill="#4a2c17"/>
+  <circle cx="200" cy="156" r="118" fill="none" stroke="#7b3f00" stroke-opacity=".4" stroke-width="10"/>
+
+  <!-- saucer -->
+  <ellipse cx="198" cy="244" rx="128" ry="20" fill="#c9ad86"/>
+  <ellipse cx="198" cy="239" rx="120" ry="16" fill="#f6ecdc"/>
+  <ellipse cx="198" cy="238" rx="80" ry="9" fill="#e3cfb2"/>
+
+  <!-- handle -->
+  <path d="M276 160 C 312 156, 314 202, 270 200" fill="none" stroke="#2b1e18" stroke-width="15" stroke-linecap="round"/>
+  <path d="M278 158 C 310 156, 312 198, 272 198" fill="none" stroke="#5b4638" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+
+  <!-- cup -->
+  <path d="M112 140 C 116 202, 148 232, 198 232 C 248 232, 280 202, 284 140 Z" fill="url(#cup)"/>
+  <path d="M124 178 C 142 190, 160 194, 176 194" fill="none" stroke="#6b5244" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+
+  <!-- rim + crema + black coffee -->
+  <ellipse cx="198" cy="140" rx="88" ry="26" fill="#3a2a22"/>
+  <ellipse cx="198" cy="140" rx="88" ry="26" fill="none" stroke="#6b5244" stroke-width="2" opacity=".8"/>
+  <ellipse cx="198" cy="141" rx="78" ry="20" fill="#c98d4f"/>
+  <ellipse cx="198" cy="142" rx="69" ry="16" fill="url(#coffee)"/>
+  <path d="M150 144 C 164 134, 184 132, 198 133 C 178 138, 164 142, 152 149 Z" fill="#e0ad72" opacity=".5"/>
+
+  <!-- steam -->
+  <path d="M178 106 C 170 94, 186 84, 178 68" fill="none" stroke="#f7e7cc" stroke-opacity=".62" stroke-width="4" stroke-linecap="round"/>
+  <path d="M202 102 C 194 90, 210 80, 202 64" fill="none" stroke="#f7e7cc" stroke-opacity=".46" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M224 108 C 232 96, 216 86, 224 72" fill="none" stroke="#f7e7cc" stroke-opacity=".46" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- beans on the saucer edge -->
+  <use href="#bean" transform="translate(92 250) rotate(-18)" fill="#4a2612"/>
+  <use href="#bean" transform="translate(312 246) rotate(20)" fill="#4a2612"/>
+  <use href="#bean" transform="translate(336 256) rotate(-10) scale(.8)" fill="#5a3018"/>
+</svg>

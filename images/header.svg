@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Coffee beans and tea leaves">
+  <defs>
+    <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f1109"/>
+      <stop offset=".55" stop-color="#452713"/>
+      <stop offset="1" stop-color="#7b3f00"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f0a94a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#f0a94a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c8752e" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#c8752e" stop-opacity="0"/>
+    </radialGradient>
+    <g id="bean">
+      <ellipse cx="0" cy="0" rx="20" ry="13"/>
+      <path d="M-15 0 C -7 -8, 7 8, 15 0" fill="none" stroke="#2a170d" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0 C 24 -30, 62 -30, 90 0 C 62 30, 24 30, 0 0 Z"/>
+      <path d="M8 0 H 80 M22 0 L 36 -14 M22 0 L 36 14 M48 0 L 62 -14 M48 0 L 62 14" fill="none" stroke="#2a170d" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="420" fill="url(#hbg)"/>
+  <circle cx="270" cy="330" r="360" fill="url(#glowA)"/>
+  <circle cx="1360" cy="70" r="380" fill="url(#glowB)"/>
+  <circle cx="820" cy="400" r="300" fill="url(#glowB)" opacity=".5"/>
+
+  <!-- steam curls -->
+  <g fill="none" stroke="#f7e3c4" stroke-width="9" stroke-linecap="round" opacity=".12">
+    <path d="M210 380 C 170 320, 250 280, 210 210 C 190 175, 205 150, 230 132"/>
+    <path d="M290 390 C 250 330, 330 292, 290 222 C 272 190, 286 165, 310 148"/>
+    <path d="M1320 400 C 1360 330, 1280 290, 1320 220 C 1340 186, 1325 160, 1300 140"/>
+    <path d="M1405 390 C 1445 330, 1365 290, 1405 220 C 1425 188, 1410 160, 1385 144"/>
+  </g>
+
+  <!-- beans and leaves: edges only, centre left calm for the title -->
+  <g fill="#f0d3a3">
+    <use href="#bean" transform="translate(80 90) rotate(-28) scale(1.2)" opacity=".34"/>
+    <use href="#bean" transform="translate(180 160) rotate(18) scale(.9)" opacity=".26"/>
+    <use href="#bean" transform="translate(120 340) rotate(32) scale(1.1)" opacity=".3"/>
+    <use href="#bean" transform="translate(250 30) rotate(-12) scale(.8)" opacity=".24"/>
+    <use href="#bean" transform="translate(340 370) rotate(-40) scale(1)" opacity=".26"/>
+    <use href="#bean" transform="translate(30 230) rotate(48) scale(.85)" opacity=".3"/>
+    <use href="#bean" transform="translate(1520 110) rotate(24) scale(1.2)" opacity=".34"/>
+    <use href="#bean" transform="translate(1440 180) rotate(-22) scale(.9)" opacity=".26"/>
+    <use href="#bean" transform="translate(1500 350) rotate(-36) scale(1.1)" opacity=".3"/>
+    <use href="#bean" transform="translate(1350 36) rotate(14) scale(.85)" opacity=".24"/>
+    <use href="#bean" transform="translate(1260 380) rotate(30) scale(1)" opacity=".26"/>
+    <use href="#bean" transform="translate(1570 230) rotate(-46) scale(.85)" opacity=".3"/>
+  </g>
+  <g fill="#a9c48a">
+    <use href="#leaf" transform="translate(52 300) rotate(-24)" opacity=".22"/>
+    <use href="#leaf" transform="translate(150 402) rotate(8)" opacity=".18"/>
+    <use href="#leaf" transform="translate(1372 320) rotate(198)" opacity=".22"/>
+    <use href="#leaf" transform="translate(1470 30) rotate(160)" opacity=".18"/>
+  </g>
+
+  <!-- rings -->
+  <g fill="none" stroke="#f0d3a3" stroke-width="2" opacity=".14">
+    <circle cx="860" cy="250" r="190"/>
+    <circle cx="860" cy="250" r="250"/>
+    <circle cx="860" cy="250" r="310"/>
+  </g>
+</svg>
